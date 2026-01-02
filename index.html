@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking UI</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 70%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #333;
+            color: white;
+        }
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .booked {
+            color: red;
+            font-weight: bold;
+        }
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🏨 Hotel Booking System</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Room No</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="rooms"></tbody>
+</table>
+
+<script>
+let hotelRooms = [
+    { roomNo: 101, type: "Single", booked: false },
+    { roomNo: 102, type: "Double", booked: false },
+    { roomNo: 103, type: "Deluxe", booked: false },
+    { roomNo: 104, type: "Suite", booked: false }
+];
+
+function displayRooms() {
+    let tbody = document.getElementById("rooms");
+    tbody.innerHTML = "";
+
+    hotelRooms.forEach((room, index) => {
+        tbody.innerHTML += `
+        <tr>
+            <td>${room.roomNo}</td>
+            <td>${room.type}</td>
+            <td class="${room.booked ? 'booked' : 'available'}">
+                ${room.booked ? "Booked" : "Available"}
+            </td>
+            <td>
+                <button onclick="toggleBooking(${index})">
+                    ${room.booked ? "Cancel" : "Book"}
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function toggleBooking(index) {
+    hotelRooms[index].booked = !hotelRooms[index].booked;
+    displayRooms();
+}
+
+displayRooms();
+</script>
+
+</body>
+</html>
